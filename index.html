@@ -439,6 +439,8 @@ body.fs .fsbtn { display: none; }
 .pipe .st .w span { display: flex; justify-content: space-between; font-size: 21px; font-weight: 600; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
 .pipe .st .w span b { color: var(--accent); font-family: var(--font-mono); font-weight: 500; }
 .pipe .st p .src { color: var(--fg); font-weight: 700; }
+.srcnote { font-size: 17px; color: var(--fg-2); line-height: 1.45; margin-top: -14px; }
+.srcnote b { color: var(--accent); font-family: var(--font-mono); font-weight: 500; margin-right: 6px; }
 
 /* Architecture slide */
 .srows.four { grid-template-rows: repeat(4, 1fr); }
@@ -457,6 +459,8 @@ body.fs .fsbtn { display: none; }
 .pwhy td { padding: 6px 0; border-bottom: 1px solid var(--line); }
 .pwhy td:last-child { text-align: right; color: var(--fg-2); }
 .pwhy tr.on td { font-weight: 700; color: var(--accent); }
+.pwhy.two { grid-template-columns: 1fr 1fr; }
+.pwhy .klist li { font-size: 21px; }
 .pwhy tr.hd td { font-size: 15px; color: var(--fg-2); font-family: var(--font-mono); }
 .pwhy table { width: 100%; }
 #negocio .pillar { padding-top: 22px; gap: 8px; }
@@ -535,6 +539,7 @@ body.fs .fsbtn { display: none; }
           <div class="chead"><span class="tagk"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-5 9 5v12"/><path d="M8 21v-6h8v6"/></svg></span><div><h3>Consultas a vendedores</h3><p>Personas de concesionarias y revendedores de usados</p></div></div>
           <span class="vlabel">Lo que nos dijeron</span>
           <ul class="klist">
+            <li>Les serviría para captar contactos ya filtrados, con preferencias claras</li>
             <li>Estarían dispuestos a probar el servicio</li>
           </ul>
           <span class="vlabel">Cómo lo vamos a confirmar</span>
@@ -595,6 +600,7 @@ body.fs .fsbtn { display: none; }
           <p>Si ninguno llega, lo dice: nunca rellena la lista.</p>
         </div>
       </div>
+      <p class="srcnote"><b>ACARA</b> Asociación de Concesionarios de Automotores de la República Argentina: publica una guía de precios de usados. <b>DNRPA</b> Dirección Nacional de los Registros de la Propiedad del Automotor: publica las transferencias como datos abiertos. Las dos fuentes son públicas y gratuitas, y las actualiza cada entidad.</p>
     </section>
 
     <!-- Actors -->
@@ -759,29 +765,25 @@ body.fs .fsbtn { display: none; }
         <div class="pillar red"><span class="k">Concesionaria · suscripción</span><span class="v">USD 60 / mes</span><span class="muted" style="font-size:24px">Precio fundador para las primeras</span></div>
         <div class="pillar"><span class="k">Comisión por venta</span><span class="v">Ninguna</span><span class="muted" style="font-size:24px">Neutrales</span></div>
       </div>
-      <div class="pwhy">
+      <div class="pwhy two">
         <div>
-          <span class="k">De dónde sale el precio</span>
-          <span class="big">1.500 <i>÷</i> 60 <i>=</i> <em>25</em></span>
-          <p>Costos fijos estimados por mes (tecnología, contenidos, marketing y tiempo comercial) divididos por la suscripción: con 25 concesionarias se cubren.</p>
+          <span class="k">Por qué elegimos cobrar eso</span>
+          <ul class="klist">
+            <li>Con 25 concesionarias se cubren los costos fijos estimados (USD 1.500 por mes): una meta alcanzable en un piloto regional.</li>
+            <li>Un precio fundador para las primeras baja la barrera de entrada.</li>
+            <li>Es una hipótesis: el piloto la confirma o la corrige.</li>
+          </ul>
         </div>
         <div>
-          <span class="k">Si cambia el precio</span>
-          <table>
-            <tr class="hd"><td>Precio por mes</td><td>Concesionarias</td></tr>
-            <tr><td>USD 40</td><td>38</td></tr>
-            <tr class="on"><td>USD 60</td><td>25</td></tr>
-            <tr><td>USD 100</td><td>15</td></tr>
-          </table>
-        </div>
-        <div>
-          <span class="k">Por qué es razonable</span>
-          <p>Cobrarle a la concesionaria por suscripción ya funciona: CarGurus (EE. UU.), Webmotors (Brasil) y deRuedas (Argentina).</p>
-          <p>Es una hipótesis: el piloto la confirma o la corrige.</p>
+          <span class="k">Por qué es viable</span>
+          <ul class="klist">
+            <li>Cobrarle a la concesionaria por suscripción ya funciona: CarGurus (EE. UU.), Webmotors (Brasil) y deRuedas (Argentina).</li>
+            <li>Sin stock propio ni comisión: no inmovilizamos capital y seguimos siendo neutrales.</li>
+          </ul>
         </div>
       </div>
       <div class="band" style="margin-top:auto">
-        <div style="flex:none"><div class="lbl">Captación</div></div>
+        <div style="flex:none"><div class="lbl">Estrategias<br>de captación</div></div>
         <div style="flex:1;display:grid;gap:16px">
           <div class="chips"><span class="chip">10 concesionarias ancla</span><span class="chip">30 días gratis</span><span class="chip">Precio fundador</span><span class="chip">Referidos</span></div>
           <div class="chips"><span class="chip">Diagnóstico sin registro</span><span class="chip">Videos cortos</span><span class="chip">SEO</span><span class="chip">Divulgadores</span></div>
