@@ -429,17 +429,40 @@ body.fs .fsbtn { display: none; }
 .toc div { font-size: 28px; padding: 15px 0; }
 
 /* Validation slide */
-.vquote { margin-top: auto; font-size: 22px; font-style: italic; color: var(--fg-2); padding-left: 20px; border-left: 3px solid var(--accent); line-height: 1.4; }
-.vquote b { font-style: normal; font-weight: 600; color: var(--fg); font-size: 17px; font-family: var(--font-mono); display: block; margin-top: 8px; }
+.tagk svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vlabel { font-family: var(--font-narrow); font-weight: 700; font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-2); margin-bottom: -8px; }
+.cblock .klist li { font-size: 23px; }
 
 /* Recommendation slide */
 .pipe .st p { font-size: 20px; color: var(--fg-2); line-height: 1.35; }
 .pipe .st .w { display: grid; gap: 8px; }
 .pipe .st .w span { display: flex; justify-content: space-between; font-size: 21px; font-weight: 600; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
 .pipe .st .w span b { color: var(--accent); font-family: var(--font-mono); font-weight: 500; }
+.pipe .st p .src { color: var(--fg); font-weight: 700; }
 
 /* Architecture slide */
 .srows.four { grid-template-rows: repeat(4, 1fr); }
+.diagram.arch .node .h { font-size: 28px; }
+.diagram.arch .node .s { font-size: 18px; }
+
+/* Pricing rationale */
+.pwhy { display: grid; grid-template-columns: 1.25fr 1fr 1.25fr; gap: 28px; }
+.pwhy > div { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px 28px; display: flex; flex-direction: column; gap: 12px; }
+.pwhy .k { font-family: var(--font-narrow); font-weight: 700; font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.pwhy .big { font-size: 40px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pwhy .big i { font-style: normal; color: var(--fg-2); font-weight: 400; }
+.pwhy .big em { font-style: normal; color: var(--accent); }
+.pwhy p { font-size: 19px; color: var(--fg-2); line-height: 1.4; }
+.pwhy table { border-collapse: collapse; font-size: 21px; font-variant-numeric: tabular-nums; }
+.pwhy td { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.pwhy td:last-child { text-align: right; color: var(--fg-2); }
+.pwhy tr.on td { font-weight: 700; color: var(--accent); }
+.pwhy tr.hd td { font-size: 15px; color: var(--fg-2); font-family: var(--font-mono); }
+.pwhy table { width: 100%; }
+#negocio .pillar { padding-top: 22px; gap: 8px; }
+#negocio .pillar .v { font-size: 40px; }
+#negocio .band { padding: 20px 32px; }
+#negocio .band .chip { font-size: 18px; }
 .eqband .k { white-space: nowrap; }
 .sic.num { font-family: var(--font-mono); color: var(--accent); font-size: 22px; font-weight: 500; }
 </style>
@@ -474,10 +497,9 @@ body.fs .fsbtn { display: none; }
         <div><span class="n">08</span>Demo en vivo</div>
         <div><span class="n">09</span>Modelo de negocio</div>
         <div><span class="n">10</span>Costos y escalabilidad</div>
-        <div><span class="n">11</span>Proyección</div>
-        <div><span class="n">12</span>Flujo de trabajo</div>
-        <div><span class="n">13</span>CI/CD</div>
-        <div><span class="n">14</span>Seguridad</div>
+        <div><span class="n">11</span>Flujo de trabajo</div>
+        <div><span class="n">12</span>CI/CD</div>
+        <div><span class="n">13</span>Seguridad</div>
       </div>
     </section>
 
@@ -499,22 +521,27 @@ body.fs .fsbtn { display: none; }
       <h2 class="title" style="max-width:none">Lo preguntamos antes de construirlo</h2>
       <div class="cicd">
         <div class="cblock">
-          <div class="chead"><span class="tagk red">5</span><div><h3>Compradores entrevistados</h3><p>24 a 31 años · poca o nula experiencia con autos</p></div></div>
-          <ul class="clist">
-            <li><b>5 de 5</b><span>Se frustran con los tecnicismos de los portales</span></li>
-            <li><b>4 de 5</b><span>No sabían cuánto cuesta la transferencia</span></li>
-            <li><b>4 de 5</b><span>Lo usarían desde el celular, en la visita al auto</span></li>
-            <li><b>Lo más pedido</b><span>El checklist de inspección</span></li>
+          <div class="chead"><span class="tagk red"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><div><h3>Entrevistas a potenciales compradores</h3><p>Jóvenes que buscan su primer auto, con poco conocimiento de mecánica</p></div></div>
+          <span class="vlabel">Las respuestas más repetidas</span>
+          <ul class="klist">
+            <li>Los tecnicismos de los portales los frustran</li>
+            <li>Desconocen gastos como la transferencia</li>
+            <li>Prefieren que les pregunten para qué usan el auto</li>
+            <li>Ir a ver el auto es el momento de más inseguridad</li>
+            <li>Lo usarían desde el celular, durante la visita</li>
           </ul>
         </div>
         <div class="cblock">
-          <div class="chead"><span class="tagk">3</span><div><h3>Vendedores consultados</h3><p>2 de concesionarias · 1 revendedor de usados</p></div></div>
-          <ul class="clist">
-            <li><b>3 de 3</b><span>Probarían el servicio</span></li>
-            <li><b>Próximo paso</b><span>Piloto con 30 días gratis</span></li>
-            <li><b>Validación real</b><span>Que renueven la suscripción al día 31</span></li>
+          <div class="chead"><span class="tagk"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-5 9 5v12"/><path d="M8 21v-6h8v6"/></svg></span><div><h3>Consultas a vendedores</h3><p>Personas de concesionarias y revendedores de usados</p></div></div>
+          <span class="vlabel">Lo que nos dijeron</span>
+          <ul class="klist">
+            <li>Estarían dispuestos a probar el servicio</li>
           </ul>
-          <p class="vquote">"Me da vergüenza no saber qué mirar y que el vendedor se aproveche."<b>Entrevistada P04 · docente, 31 años</b></p>
+          <span class="vlabel">Cómo lo vamos a confirmar</span>
+          <ul class="klist">
+            <li>Un piloto con prueba gratuita</li>
+            <li>La validación real: que renueven la suscripción</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -546,31 +573,27 @@ body.fs .fsbtn { display: none; }
         <div class="st">
           <span class="k">01 · Pregunta</span>
           <h3>Diagnóstico</h3>
-          <p>7 preguntas sobre su vida, no sobre mecánica.</p>
+          <p>Preguntas cotidianas, no técnicas: cómo vive y para qué usa el auto.</p>
           <div class="chips"><span class="chip">Presupuesto</span><span class="chip">Uso</span><span class="chip">Pasajeros</span><span class="chip">Km por mes</span><span class="chip">Transmisión</span><span class="chip">Prioridad</span><span class="chip">Carrocería</span></div>
         </div>
         <div class="st">
           <span class="k">02 · Filtra</span>
-          <h3>Lo que no sirve, afuera</h3>
-          <p>Si no tiene las plazas o la transmisión que necesita, no entra. Nada lo compensa.</p>
-          <p>Hasta 5 % sobre el presupuesto solo si encaja perfecto, y con aviso.</p>
+          <h3>Descarta lo que no sirve</h3>
+          <p>Deja afuera los autos que no cumplen lo indispensable para esa persona: su presupuesto, la cantidad de pasajeros o la transmisión que necesita.</p>
         </div>
-        <div class="st hl">
+        <div class="st hl" style="flex:1.7">
           <span class="k">03 · Puntúa</span>
           <h3>Compatibilidad</h3>
+          <p>Cada aspecto recibe una nota de 0 a 100 y pesa según cuánto importa en la decisión:</p>
           <div class="w"><span>Uso y km por mes<b>35 %</b></span><span>Carrocería<b>30 %</b></span><span>Prioridad elegida<b>25 %</b></span><span>Confort<b>10 %</b></span></div>
-          <p>Consumo, seguridad, mantenimiento o reventa (ACARA y DNRPA).</p>
+          <p>Si la prioridad es la reventa, se suman datos de mercado: <b class="src">ACARA</b> cuánto valor conserva el modelo con los años, y <b class="src">DNRPA</b> cuántas transferencias tuvo en los últimos 6 meses.</p>
         </div>
         <div class="st">
           <span class="k">04 · Ordena</span>
-          <h3>Hasta 10 autos</h3>
-          <p>Solo los que superan el 70 %, cada uno con sus motivos y advertencias.</p>
+          <h3>Ranking</h3>
+          <p>Los autos con un match del 70 % o más se ordenan de mayor a menor y se muestran hasta 10, cada uno con sus motivos y advertencias.</p>
           <p>Si ninguno llega, lo dice: nunca rellena la lista.</p>
         </div>
-      </div>
-      <div class="eqband">
-        <span class="k">Neutral</span>
-        <span class="t">El orden sale solo del puntaje. <b style="font-size:26px">Pagar te hace aparecer, no subir.</b></span>
       </div>
     </section>
 
@@ -665,11 +688,37 @@ body.fs .fsbtn { display: none; }
     <section class="slide" id="arquitectura">
       <div class="eyebrow">07 · Arquitectura</div>
       <h2 class="title" style="max-width:none">MVC con capa de servicios</h2>
-      <div class="srows four">
-        <div class="srow"><span class="sic num">1</span><div class="sname"><h3>Vista</h3><span>Lo que ve el usuario</span></div><div class="sitems"><span>Web en React</span><span>App en Expo</span><span>Reglas comunes en @shared</span></div></div>
-        <div class="srow"><span class="sic num">2</span><div class="sname"><h3>Controlador</h3><span>Recibe el pedido</span></div><div class="sitems"><span>Valida la entrada</span><span>Controla permisos</span><span>Delega y responde</span></div></div>
-        <div class="srow" style="border-color:var(--accent)"><span class="sic num">3</span><div class="sname"><h3>Servicios</h3><span>Las reglas del negocio</span></div><div class="sitems"><span>Matching</span><span>Calculadora de costos</span><span>Reventa</span><span>Suscripciones</span><span>Integraciones</span></div></div>
-        <div class="srow"><span class="sic num">4</span><div class="sname"><h3>Modelo</h3><span>Los datos</span></div><div class="sitems"><span>Eloquent</span><span>PostgreSQL en Supabase</span></div></div>
+      <div class="diagram arch">
+        <svg viewBox="0 0 1340 450" role="img" aria-label="La web y la app llaman al controlador, que delega en los servicios; los servicios usan el modelo, que guarda en PostgreSQL, y consultan servicios externos">
+          <text class="col" x="20" y="24">1 · VISTA</text>
+          <text class="col" x="310" y="24">2 · CONTROLADOR</text>
+          <text class="col" x="570" y="24">3 · SERVICIOS</text>
+          <text class="col" x="910" y="24">4 · MODELO</text>
+          <text class="col" x="1150" y="24">DATOS</text>
+
+          <path class="wire" d="M250 115 C 285 115, 280 170, 310 172"/>
+          <path class="wire" d="M250 250 C 285 250, 280 192, 310 190"/>
+          <path class="wire" d="M510 180 L570 180"/>
+          <path class="wire" d="M850 180 L910 180"/>
+          <path class="wire" d="M1090 180 L1150 180"/>
+          <path class="wire dash" d="M710 290 V360"/>
+          <circle class="dot" cx="310" cy="172" r="6"/><circle class="dot" cx="310" cy="190" r="6"/>
+          <circle class="dot" cx="570" cy="180" r="6"/><circle class="dot" cx="910" cy="180" r="6"/><circle class="dot" cx="1150" cy="180" r="6"/>
+
+          <g class="node"><rect x="20" y="60" width="230" height="110" rx="14"/><text class="h" x="42" y="106">Web</text><text class="s" x="42" y="142">React · 3 actores</text></g>
+          <g class="node"><rect x="20" y="195" width="230" height="110" rx="14"/><text class="h" x="42" y="241">App móvil</text><text class="s" x="42" y="277">Expo · comprador</text></g>
+          <g class="pill red"><rect x="70" y="320" width="130" height="34" rx="17"/><text x="135" y="343" text-anchor="middle">@shared</text></g>
+
+          <g class="node"><rect x="310" y="110" width="200" height="140" rx="14"/><text class="h" x="330" y="156">Recibe</text><text class="s" x="330" y="192">Valida la entrada</text><text class="s" x="330" y="220">Controla permisos</text></g>
+
+          <g class="hub"><rect x="570" y="70" width="280" height="220" rx="20"/><text class="h" x="596" y="122">Decide</text>
+            <text class="s" x="596" y="164">Matching</text><text class="s" x="596" y="194">Calculadora de costos</text><text class="s" x="596" y="224">Reventa</text><text class="s" x="596" y="254">Suscripciones</text></g>
+
+          <g class="node"><rect x="910" y="110" width="180" height="140" rx="14"/><text class="h" x="930" y="156">Guarda</text><text class="s" x="930" y="192">Eloquent</text><text class="s" x="930" y="220">Entidades</text></g>
+          <g class="node"><rect x="1150" y="110" width="180" height="140" rx="14"/><text class="h" x="1170" y="156">PostgreSQL</text><text class="s" x="1170" y="192">Supabase</text><text class="s" x="1170" y="220">+ Storage</text></g>
+
+          <g class="node"><rect x="570" y="360" width="760" height="72" rx="14"/><text class="h" x="596" y="405" style="font-size:22px">Externos</text><text class="s" x="720" y="404">Google  ·  Gmail  ·  DolarAPI  ·  ACARA  ·  DNRPA  ·  ML y Kavak (enlaces)</text></g>
+        </svg>
       </div>
       <div class="eqband">
         <span class="k">Por qué</span>
@@ -702,13 +751,34 @@ body.fs .fsbtn { display: none; }
     </section>
 
     <!-- Business -->
-    <section class="slide" id="negocio">
+    <section class="slide" id="negocio" style="gap:26px">
       <div class="eyebrow">09 · Modelo de negocio</div>
-      <h2 class="title">¿Cómo gana dinero TD Autos?</h2>
+      <h2 class="title" style="max-width:none">¿Cómo gana dinero TD Autos?</h2>
       <div class="row" style="gap:50px">
         <div class="pillar"><span class="k">Comprador</span><span class="v">Gratis</span></div>
         <div class="pillar red"><span class="k">Concesionaria · suscripción</span><span class="v">USD 60 / mes</span><span class="muted" style="font-size:24px">Precio fundador para las primeras</span></div>
         <div class="pillar"><span class="k">Comisión por venta</span><span class="v">Ninguna</span><span class="muted" style="font-size:24px">Neutrales</span></div>
+      </div>
+      <div class="pwhy">
+        <div>
+          <span class="k">De dónde sale el precio</span>
+          <span class="big">1.500 <i>÷</i> 60 <i>=</i> <em>25</em></span>
+          <p>Costos fijos estimados por mes (tecnología, contenidos, marketing y tiempo comercial) divididos por la suscripción: con 25 concesionarias se cubren.</p>
+        </div>
+        <div>
+          <span class="k">Si cambia el precio</span>
+          <table>
+            <tr class="hd"><td>Precio por mes</td><td>Concesionarias</td></tr>
+            <tr><td>USD 40</td><td>38</td></tr>
+            <tr class="on"><td>USD 60</td><td>25</td></tr>
+            <tr><td>USD 100</td><td>15</td></tr>
+          </table>
+        </div>
+        <div>
+          <span class="k">Por qué es razonable</span>
+          <p>Cobrarle a la concesionaria por suscripción ya funciona: CarGurus (EE. UU.), Webmotors (Brasil) y deRuedas (Argentina).</p>
+          <p>Es una hipótesis: el piloto la confirma o la corrige.</p>
+        </div>
       </div>
       <div class="band" style="margin-top:auto">
         <div style="flex:none"><div class="lbl">Captación</div></div>
@@ -739,30 +809,9 @@ body.fs .fsbtn { display: none; }
       </div>
     </section>
 
-    <!-- Projection -->
-    <section class="slide" id="proyeccion">
-      <div class="eyebrow">11 · Proyección</div>
-      <h2 class="title" style="max-width:none">El camino a la rentabilidad</h2>
-      <div class="stairs">
-        <div class="stair " style="--h:14%"><div class="lbl"><span class="when">2026</span><h3>Tesis y MVP</h3><span class="goal">Web y app funcionando</span></div><div class="bar"></div></div>
-        <div class="stair " style="--h:30%"><div class="lbl"><span class="when">1.er sem. 2027</span><h3>Piloto regional</h3><span class="goal">10 concesionarias ancla</span><span class="goal">30 días gratis</span></div><div class="bar"></div></div>
-        <div class="stair be" style="--h:48%"><div class="lbl"><span class="when">2.º sem. 2027</span><h3>Punto de equilibrio</h3><span class="goal">25 concesionarias</span><span class="goal">USD 1.500 / mes</span></div><div class="bar"></div></div>
-        <div class="stair " style="--h:68%"><div class="lbl"><span class="when">2028</span><h3>Ecosistema</h3><span class="goal">Seguros y gestorías</span></div><div class="bar"></div></div>
-        <div class="stair end" style="--h:90%"><div class="lbl"><span class="when">2029</span><h3>Rentabilidad estable</h3><span class="goal">Ganancia sostenida</span></div><div class="bar"></div></div>
-      </div>
-      <div class="eqband">
-        <span class="k">Precio</span>
-        <span class="t"><b>USD 60</b> por concesionaria al mes</span>
-        <span class="o">·</span>
-        <span class="t res"><b>3</b> pagan la infraestructura</span>
-        <span class="o">·</span>
-        <span class="t res"><b>25</b> cubren todos los costos fijos</span>
-      </div>
-    </section>
-
     <!-- Workflow -->
     <section class="slide" id="metodologia">
-      <div class="eyebrow">12 · Flujo de trabajo</div>
+      <div class="eyebrow">11 · Flujo de trabajo</div>
       <h2 class="title" style="max-width:none">Ágil con Kanban en Trello</h2>
       <div class="kgrid">
         <div class="kside">
@@ -780,7 +829,7 @@ body.fs .fsbtn { display: none; }
     </section>
 
     <section class="slide" id="cicd">
-      <div class="eyebrow">13 · CI/CD</div>
+      <div class="eyebrow">12 · CI/CD</div>
       <h2 class="title" style="max-width:none">Del ticket a producción, automático</h2>
       <div class="cicd">
         <div class="cblock">
@@ -807,7 +856,7 @@ body.fs .fsbtn { display: none; }
 
     <!-- Security -->
     <section class="slide" id="seguridad">
-      <div class="eyebrow">14 · Seguridad</div>
+      <div class="eyebrow">13 · Seguridad</div>
       <h2 class="title">Seguridad en cada capa</h2>
       <div class="srows">
         <div class="srow"><span class="sic"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></span><div class="sname"><h3>Identidad</h3><span>Quién sos</span></div><div class="sitems"><span>Sanctum con cookie y CSRF en la web</span><span>Token Bearer en la app</span><span>Ingreso con Google OAuth</span></div></div>
