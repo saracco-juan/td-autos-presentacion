@@ -425,7 +425,7 @@ body.fs .fsbtn { display: none; }
 .sitems span:first-child { padding-left: 0; border-left: 0; }
 
 /* Index with 14 entries */
-.toc { grid-template-rows: repeat(7, auto); }
+.toc { grid-template-rows: repeat(6, auto); }
 .toc div { font-size: 28px; padding: 15px 0; }
 
 /* Validation slide */
@@ -441,6 +441,12 @@ body.fs .fsbtn { display: none; }
 .pipe .st p .src { color: var(--fg); font-weight: 700; }
 .srcnote { font-size: 17px; color: var(--fg-2); line-height: 1.45; margin-top: -14px; }
 .srcnote b { color: var(--accent); font-family: var(--font-mono); font-weight: 500; margin-right: 6px; }
+
+/* MVC layers inside the API hub */
+.diagram .layer rect { fill: rgba(255,255,255,.14); stroke: rgba(255,255,255,.35); stroke-width: 1.5; }
+.diagram .layer .lh { fill: #fff; font-family: var(--font-display); font-weight: 700; font-size: 26px; }
+.diagram .layer .ls { fill: #fff; opacity: .88; font-family: var(--font-display); font-size: 18px; }
+.diagram .larr { fill: none; stroke: rgba(255,255,255,.75); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Architecture slide */
 .srows.four { grid-template-rows: repeat(4, 1fr); }
@@ -496,14 +502,13 @@ body.fs .fsbtn { display: none; }
         <div><span class="n">03</span>La solución</div>
         <div><span class="n">04</span>Cómo recomienda</div>
         <div><span class="n">05</span>Actores</div>
-        <div><span class="n">06</span>Plataformas</div>
-        <div><span class="n">07</span>Arquitectura</div>
-        <div><span class="n">08</span>Demo en vivo</div>
-        <div><span class="n">09</span>Modelo de negocio</div>
-        <div><span class="n">10</span>Costos y escalabilidad</div>
-        <div><span class="n">11</span>Flujo de trabajo</div>
-        <div><span class="n">12</span>CI/CD</div>
-        <div><span class="n">13</span>Seguridad</div>
+        <div><span class="n">06</span>Plataformas y arquitectura</div>
+        <div><span class="n">07</span>Demo en vivo</div>
+        <div><span class="n">08</span>Modelo de negocio</div>
+        <div><span class="n">09</span>Costos y escalabilidad</div>
+        <div><span class="n">10</span>Flujo de trabajo</div>
+        <div><span class="n">11</span>CI/CD</div>
+        <div><span class="n">12</span>Seguridad</div>
       </div>
     </section>
 
@@ -628,22 +633,22 @@ body.fs .fsbtn { display: none; }
 
     <!-- Platforms -->
     <section class="slide" id="plataformas">
-      <div class="eyebrow">06 · Plataformas</div>
-      <h2 class="title">Dos apps, una sola API</h2>
+      <div class="eyebrow">06 · Plataformas y arquitectura</div>
+      <h2 class="title" style="max-width:none">Dos apps, una API en capas</h2>
       <div class="diagram">
-        <svg viewBox="0 0 1400 540" role="img" aria-label="Web y app móvil consumen una API Laravel que usa Supabase, servicios externos y datos de mercado">
+        <svg viewBox="0 0 1400 540" role="img" aria-label="Web y app móvil consumen una API Laravel en capas: controlador, servicios y modelo; los servicios usan datos de mercado y servicios externos, y el modelo guarda en Supabase">
           <text class="col" x="20" y="24">CLIENTES</text>
-          <text class="col" x="700" y="24" text-anchor="middle">BACKEND</text>
+          <text class="col" x="700" y="24" text-anchor="middle">BACKEND · MVC CON CAPA DE SERVICIOS</text>
           <text class="col" x="1040" y="24">DATOS Y SERVICIOS</text>
 
           <!-- wires -->
-          <path class="wire" d="M320 150 C 430 150, 440 250, 525 255"/>
-          <path class="wire" d="M320 410 C 430 410, 440 300, 525 295"/>
-          <path class="wire" d="M875 250 C 960 250, 960 130, 1040 130"/>
-          <path class="wire" d="M875 275 L1040 275"/>
-          <path class="wire" d="M875 300 C 960 300, 960 420, 1040 420"/>
-          <circle class="dot" cx="525" cy="255" r="6"/><circle class="dot" cx="525" cy="295" r="6"/>
-          <circle class="dot" cx="875" cy="250" r="6"/><circle class="dot" cx="875" cy="275" r="6"/><circle class="dot" cx="875" cy="300" r="6"/>
+          <path class="wire" d="M320 150 C 430 150, 440 190, 525 190"/>
+          <path class="wire" d="M320 410 C 430 410, 440 210, 525 210"/>
+          <path class="wire" d="M875 290 C 960 290, 960 130, 1040 130"/>
+          <path class="wire" d="M875 305 C 960 305, 960 275, 1040 275"/>
+          <path class="wire" d="M875 415 C 960 415, 960 420, 1040 420"/>
+          <circle class="dot" cx="525" cy="190" r="6"/><circle class="dot" cx="525" cy="210" r="6"/>
+          <circle class="dot" cx="875" cy="290" r="6"/><circle class="dot" cx="875" cy="305" r="6"/><circle class="dot" cx="875" cy="415" r="6"/>
 
           <g class="pill"><rect x="352" y="178" width="170" height="34" rx="17"/><text x="437" y="201" text-anchor="middle">cookie de sesión</text></g>
           <g class="pill"><rect x="352" y="350" width="170" height="34" rx="17"/><text x="437" y="373" text-anchor="middle">token Bearer</text></g>
@@ -668,66 +673,30 @@ body.fs .fsbtn { display: none; }
           <path class="wire dash" d="M170 230 V330"/>
           <g class="pill red"><rect x="110" y="263" width="120" height="34" rx="17"/><text x="170" y="286" text-anchor="middle">@shared</text></g>
 
-          <!-- API hub -->
+          <!-- API hub with MVC layers -->
           <g class="hub">
-            <rect x="525" y="170" width="350" height="210" rx="22"/>
-            <text class="h" x="555" y="228">API REST</text>
-            <text class="s" x="555" y="268">Laravel 12<tspan class="d">  ·  </tspan>PHP 8.2</text>
-            <path class="sep" d="M555 296 H845"/>
-            <text class="s" x="555" y="336">Sanctum<tspan class="d">  ·  </tspan>Docker<tspan class="d">  ·  </tspan>Render</text>
+            <rect x="525" y="44" width="350" height="466" rx="22"/>
+            <text class="h" x="552" y="96">API REST</text>
+            <text class="s" x="552" y="130">Laravel 12<tspan class="d">  ·  </tspan>Sanctum<tspan class="d">  ·  </tspan>Render</text>
           </g>
+          <g class="layer"><rect x="548" y="150" width="304" height="92" rx="14"/><text class="lh" x="570" y="188">Controlador</text><text class="ls" x="570" y="220">Recibe, valida y controla permisos</text></g>
+          <g class="layer"><rect x="548" y="262" width="304" height="92" rx="14"/><text class="lh" x="570" y="300">Servicios</text><text class="ls" x="570" y="332">Matching · Costos · Reventa</text></g>
+          <g class="layer"><rect x="548" y="374" width="304" height="92" rx="14"/><text class="lh" x="570" y="412">Modelo</text><text class="ls" x="570" y="444">Eloquent: entidades y datos</text></g>
+          <path class="larr" d="M700 242 V262 M694 255 L700 262 L706 255 M700 354 V374 M694 367 L700 374 L706 367"/>
 
           <!-- services -->
-          <g class="svc"><circle cx="1068" cy="130" r="28"/><path class="ico" d="M1056 120 c0-6 24-6 24 0 v20 c0 6-24 6-24 0z M1056 120 c0 6 24 6 24 0 M1056 130 c0 6 24 6 24 0"/>
-            <text class="h" x="1114" y="124">Supabase</text><text class="s" x="1114" y="156">PostgreSQL<tspan class="d">  ·  </tspan>Storage</text></g>
+          <g class="svc"><circle cx="1068" cy="130" r="28"/><path class="ico" d="M1054 142 l9 -12 l8 7 l11 -16"/>
+            <text class="h" x="1114" y="124">Datos de mercado</text><text class="s" x="1114" y="156">ACARA<tspan class="d">  ·  </tspan>DNRPA<tspan class="d">  ·  </tspan>ML<tspan class="d">  ·  </tspan>Kavak</text></g>
           <path class="sep" d="M1040 202 H1390"/>
           <g class="svc"><circle cx="1068" cy="275" r="28"/><path class="ico" d="M1054 265 h28 v20 h-28z M1054 265 l14 11 l14 -11"/>
             <text class="h" x="1114" y="269">Servicios</text><text class="s" x="1114" y="301">Google<tspan class="d">  ·  </tspan>Gmail<tspan class="d">  ·  </tspan>WhatsApp</text></g>
           <path class="sep" d="M1040 348 H1390"/>
-          <g class="svc"><circle cx="1068" cy="420" r="28"/><path class="ico" d="M1054 432 l9 -12 l8 7 l11 -16"/>
-            <text class="h" x="1114" y="414">Datos de mercado</text><text class="s" x="1114" y="446">ACARA<tspan class="d">  ·  </tspan>DNRPA<tspan class="d">  ·  </tspan>ML<tspan class="d">  ·  </tspan>Kavak</text></g>
-        </svg>
-      </div>
-    </section>
-
-    <!-- Architecture -->
-    <section class="slide" id="arquitectura">
-      <div class="eyebrow">07 · Arquitectura</div>
-      <h2 class="title" style="max-width:none">MVC con capa de servicios</h2>
-      <div class="diagram arch">
-        <svg viewBox="0 0 1340 450" role="img" aria-label="La web y la app llaman al controlador, que delega en los servicios; los servicios usan el modelo, que guarda en PostgreSQL, y consultan servicios externos">
-          <text class="col" x="20" y="24">1 · VISTA</text>
-          <text class="col" x="310" y="24">2 · CONTROLADOR</text>
-          <text class="col" x="570" y="24">3 · SERVICIOS</text>
-          <text class="col" x="910" y="24">4 · MODELO</text>
-          <text class="col" x="1150" y="24">DATOS</text>
-
-          <path class="wire" d="M250 115 C 285 115, 280 170, 310 172"/>
-          <path class="wire" d="M250 250 C 285 250, 280 192, 310 190"/>
-          <path class="wire" d="M510 180 L570 180"/>
-          <path class="wire" d="M850 180 L910 180"/>
-          <path class="wire" d="M1090 180 L1150 180"/>
-          <path class="wire dash" d="M710 290 V360"/>
-          <circle class="dot" cx="310" cy="172" r="6"/><circle class="dot" cx="310" cy="190" r="6"/>
-          <circle class="dot" cx="570" cy="180" r="6"/><circle class="dot" cx="910" cy="180" r="6"/><circle class="dot" cx="1150" cy="180" r="6"/>
-
-          <g class="node"><rect x="20" y="60" width="230" height="110" rx="14"/><text class="h" x="42" y="106">Web</text><text class="s" x="42" y="142">React · 3 actores</text></g>
-          <g class="node"><rect x="20" y="195" width="230" height="110" rx="14"/><text class="h" x="42" y="241">App móvil</text><text class="s" x="42" y="277">Expo · comprador</text></g>
-          <g class="pill red"><rect x="70" y="320" width="130" height="34" rx="17"/><text x="135" y="343" text-anchor="middle">@shared</text></g>
-
-          <g class="node"><rect x="310" y="110" width="200" height="140" rx="14"/><text class="h" x="330" y="156">Recibe</text><text class="s" x="330" y="192">Valida la entrada</text><text class="s" x="330" y="220">Controla permisos</text></g>
-
-          <g class="hub"><rect x="570" y="70" width="280" height="220" rx="20"/><text class="h" x="596" y="122">Decide</text>
-            <text class="s" x="596" y="164">Matching</text><text class="s" x="596" y="194">Calculadora de costos</text><text class="s" x="596" y="224">Reventa</text><text class="s" x="596" y="254">Suscripciones</text></g>
-
-          <g class="node"><rect x="910" y="110" width="180" height="140" rx="14"/><text class="h" x="930" y="156">Guarda</text><text class="s" x="930" y="192">Eloquent</text><text class="s" x="930" y="220">Entidades</text></g>
-          <g class="node"><rect x="1150" y="110" width="180" height="140" rx="14"/><text class="h" x="1170" y="156">PostgreSQL</text><text class="s" x="1170" y="192">Supabase</text><text class="s" x="1170" y="220">+ Storage</text></g>
-
-          <g class="node"><rect x="570" y="360" width="760" height="72" rx="14"/><text class="h" x="596" y="405" style="font-size:22px">Externos</text><text class="s" x="720" y="404">Google  ·  Gmail  ·  DolarAPI  ·  ACARA  ·  DNRPA  ·  ML y Kavak (enlaces)</text></g>
+          <g class="svc"><circle cx="1068" cy="420" r="28"/><path class="ico" d="M1056 410 c0-6 24-6 24 0 v20 c0 6-24 6-24 0z M1056 410 c0 6 24 6 24 0 M1056 420 c0 6 24 6 24 0"/>
+            <text class="h" x="1114" y="414">Supabase</text><text class="s" x="1114" y="446">PostgreSQL<tspan class="d">  ·  </tspan>Storage</text></g>
         </svg>
       </div>
       <div class="eqband">
-        <span class="k">Por qué</span>
+        <span class="k">Por qué en capas</span>
         <span class="t"><b style="font-size:26px">Independencia</b></span>
         <span class="o">·</span>
         <span class="t"><b style="font-size:26px">Escalabilidad</b></span>
@@ -738,7 +707,7 @@ body.fs .fsbtn { display: none; }
 
     <!-- Demo -->
     <section class="slide" id="demo">
-      <div class="eyebrow">08 · Demo en vivo</div>
+      <div class="eyebrow">07 · Demo en vivo</div>
       <h2 class="title">El recorrido completo</h2>
       <div class="dcards">
         <div class="dcard">
@@ -758,7 +727,7 @@ body.fs .fsbtn { display: none; }
 
     <!-- Business -->
     <section class="slide" id="negocio" style="gap:26px">
-      <div class="eyebrow">09 · Modelo de negocio</div>
+      <div class="eyebrow">08 · Modelo de negocio</div>
       <h2 class="title" style="max-width:none">¿Cómo gana dinero TD Autos?</h2>
       <div class="row" style="gap:50px">
         <div class="pillar"><span class="k">Comprador</span><span class="v">Gratis</span></div>
@@ -791,7 +760,7 @@ body.fs .fsbtn { display: none; }
       </div>
     </section>
     <section class="slide" id="costos">
-      <div class="eyebrow">10 · Costos y escalabilidad</div>
+      <div class="eyebrow">09 · Costos y escalabilidad</div>
       <h2 class="title" style="max-width:none">¿Cuánto cuesta mantenerla?</h2>
       <div class="ctiers">
         <div class="ctier zero"><span class="u"><b>100</b> usuarios / mes</span><span class="p">USD 0</span><span class="w">Todo en planes gratuitos</span></div><span class="carrow">→</span>
@@ -813,7 +782,7 @@ body.fs .fsbtn { display: none; }
 
     <!-- Workflow -->
     <section class="slide" id="metodologia">
-      <div class="eyebrow">11 · Flujo de trabajo</div>
+      <div class="eyebrow">10 · Flujo de trabajo</div>
       <h2 class="title" style="max-width:none">Ágil con Kanban en Trello</h2>
       <div class="kgrid">
         <div class="kside">
@@ -831,7 +800,7 @@ body.fs .fsbtn { display: none; }
     </section>
 
     <section class="slide" id="cicd">
-      <div class="eyebrow">12 · CI/CD</div>
+      <div class="eyebrow">11 · CI/CD</div>
       <h2 class="title" style="max-width:none">Del ticket a producción, automático</h2>
       <div class="cicd">
         <div class="cblock">
@@ -858,7 +827,7 @@ body.fs .fsbtn { display: none; }
 
     <!-- Security -->
     <section class="slide" id="seguridad">
-      <div class="eyebrow">13 · Seguridad</div>
+      <div class="eyebrow">12 · Seguridad</div>
       <h2 class="title">Seguridad en cada capa</h2>
       <div class="srows">
         <div class="srow"><span class="sic"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></span><div class="sname"><h3>Identidad</h3><span>Quién sos</span></div><div class="sitems"><span>Sanctum con cookie y CSRF en la web</span><span>Token Bearer en la app</span><span>Ingreso con Google OAuth</span></div></div>
