@@ -8,35 +8,29 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Saira+Condensed:wght@500;600;700;800&family=Share+Tech+Mono&display=swap">
 <style>
 /* Layout: a fixed 1600x900 stage scaled to fit the window (letterboxed), so it looks the same windowed or fullscreen.
    Each arrow press reveals the next build step (.f) before moving to the next slide. */
+/* === TOKENS: night cockpit in TD Autos brand colors === */
 :root {
-  --bg: #e9e2dc;
-  --paper: #f7f3ef;
-  --surface: #ffffff;
-  --surface-2: #ece4de;
-  --fg: #171412;
-  --fg-2: #6a615a;
-  --line: #ddd2ca;
-  --accent: #e02404;
-  --accent-soft: #fbe3dc;
-  --ok: #1e7f45;
-  --ok-soft: #e3f4ea;
+  --bg: #0b0a09;
+  --paper: #141110;
+  --surface: #1d1917;
+  --surface-2: #2a2420;
+  --fg: #f3ede8;
+  --fg-2: #9a8f88;
+  --line: #3a322d;
+  --accent: #ff3b14;
+  --accent-deep: #e02404;
+  --accent-soft: #3a1a12;
+  --ok: #5cc68a;
+  --ok-soft: #12291c;
   --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
-  --font-narrow: 'Archivo Narrow', 'Archivo', 'Arial Narrow', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e0c0b; --paper: #191513; --surface: #231e1b; --surface-2: #2e2723; --fg: #f3ede8; --fg-2: #b0a59d;
-    --line: #3b322d; --accent: #ff5a36; --accent-soft: #3a1a12; --ok: #5cc68a; --ok-soft: #12291c; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0e0c0b; --paper: #191513; --surface: #231e1b; --surface-2: #2e2723; --fg: #f3ede8; --fg-2: #b0a59d;
-  --line: #3b322d; --accent: #ff5a36; --accent-soft: #3a1a12; --ok: #5cc68a; --ok-soft: #12291c; color-scheme: dark;
+  --font-cond: 'Saira Condensed', 'Archivo', sans-serif;
+  --font-narrow: 'Saira Condensed', 'Archivo', sans-serif;
+  --font-mono: 'Share Tech Mono', ui-monospace, Menlo, monospace;
+  color-scheme: dark;
 }
 html, body { height: 100%; }
 body {
@@ -495,6 +489,85 @@ body.fs .fsbtn { display: none; }
 #negocio .band .chip { font-size: 18px; }
 .eqband .k { white-space: nowrap; }
 .sic.num { font-family: var(--font-mono); color: var(--accent); font-size: 22px; font-weight: 500; }
+
+/* === COCKPIT THEME: atmosphere === */
+.stage {
+  background:
+    radial-gradient(760px 560px at 1250px 380px, rgba(224,36,4,.16), transparent 70%),
+    radial-gradient(600px 400px at 0 900px, rgba(224,36,4,.07), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.018) 0 2px, transparent 2px 8px),
+    var(--paper);
+  box-shadow: 0 0 0 1px #221d1a, 0 30px 80px rgba(0,0,0,.6);
+}
+
+/* === COCKPIT THEME: type === */
+.eyebrow { font-family: var(--font-mono); font-weight: 400; font-size: 20px; letter-spacing: .22em; display: flex; align-items: center; gap: 14px; }
+.eyebrow::before { content: ""; width: 34px; height: 4px; background: var(--accent); box-shadow: 0 0 12px rgba(255,59,20,.7); }
+.title { font-family: var(--font-cond); font-weight: 800; text-transform: uppercase; letter-spacing: 0; line-height: .95; font-size: 78px; max-width: 24ch; }
+.huge, .eq .term b, .pillar .v, .ctable tfoot td, .ctier .p { font-family: var(--font-cond); letter-spacing: 0; }
+.actor h3, .act h3, .dcard h3, .close-left h1 { font-family: var(--font-cond); text-transform: uppercase; letter-spacing: 0; }
+.questions div { font-family: var(--font-cond); font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
+.toc div { font-family: var(--font-cond); font-weight: 700; text-transform: uppercase; letter-spacing: .01em; font-size: 40px; }
+.toc .n { font-family: var(--font-mono); }
+.accent-glow, .huge, .toc .n { text-shadow: 0 0 18px rgba(255,59,20,.35); }
+
+/* === COCKPIT THEME: instrument panels === */
+.actor, .act, .dcard, .ctier, .ctable, .rec { box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+.chip.red, .kanban span.done, .tagk.red, .badge, .logo b { background: var(--accent-deep); }
+.node.core rect { fill: var(--accent-deep); stroke: var(--accent-deep); }
+.shot img { filter: saturate(.9) contrast(1.05); }
+
+/* === COCKPIT THEME: footer as a rev bar === */
+.foot { font-family: var(--font-mono); letter-spacing: .08em; }
+.foot .brandlet { font-family: var(--font-cond); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: 20px; }
+.foot .prog { height: 8px; border-radius: 0; background: repeating-linear-gradient(90deg, var(--surface-2) 0 10px, transparent 10px 14px); }
+.foot .prog i { background: repeating-linear-gradient(90deg, var(--accent) 0 10px, transparent 10px 14px); box-shadow: 0 0 10px rgba(255,59,20,.5); }
+
+/* === COCKPIT THEME: slide entrance (re-runs every time a slide is shown) === */
+.slide:not([hidden]) > .eyebrow { animation: ck-in .5s cubic-bezier(.2,.8,.2,1) both; }
+.slide:not([hidden]) > .title { animation: ck-in .6s .08s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes ck-in { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+
+/* === COVER: headline + compatibility gauge === */
+.cover { justify-content: center; }
+.cover .brand { display: flex; gap: 14px; align-items: center; font-family: var(--font-cond); font-weight: 800; font-size: 34px; text-transform: uppercase; letter-spacing: .03em; }
+.cover .brand b { width: 56px; height: 56px; border-radius: 50%; background: var(--accent-deep); color: #fff; display: grid; place-items: center; font-size: 26px; }
+.cover .kick { font-family: var(--font-mono); font-size: 20px; letter-spacing: .22em; color: var(--accent); text-transform: uppercase; }
+.cover h1 { font-family: var(--font-cond); font-weight: 800; font-size: 104px; line-height: .92; text-transform: uppercase; letter-spacing: 0; max-width: 11ch; }
+.cover h1 em { font-style: normal; color: transparent; -webkit-text-stroke: 2px var(--fg); }
+.cover .who { display: flex; gap: 56px; font-size: 22px; color: var(--fg); }
+.cover .who div { display: flex; flex-direction: column; gap: 6px; }
+.cover .who span { font-family: var(--font-mono); font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: var(--fg-2); }
+.cover .left { display: flex; flex-direction: column; gap: 34px; max-width: 760px; }
+.slide:not([hidden]) .left > * { animation: ck-in .7s cubic-bezier(.2,.8,.2,1) both; }
+.slide:not([hidden]) .left > :nth-child(2) { animation-delay: .1s; }
+.slide:not([hidden]) .left > :nth-child(3) { animation-delay: .2s; }
+.slide:not([hidden]) .left > :nth-child(4) { animation-delay: .4s; }
+.gauge-wrap { position: absolute; right: 70px; top: 110px; width: 640px; height: 640px; }
+.gauge { width: 100%; height: 100%; display: block; }
+.gauge .face { fill: var(--surface); stroke: #2c2623; stroke-width: 4; }
+.gauge .zone { fill: none; stroke: var(--accent-deep); stroke-width: 22; }
+.gauge .tk { stroke: #4a413c; stroke-width: 3; }
+.gauge .tk.big { stroke: var(--fg); stroke-width: 5; }
+.gauge .num { fill: var(--fg-2); font-family: var(--font-mono); font-size: 30px; text-anchor: middle; dominant-baseline: middle; }
+.gauge .needle { transform-origin: 390px 390px; transform: rotate(-135deg); }
+.slide:not([hidden]) .gauge .needle { animation: ck-sweep 2.2s .4s cubic-bezier(.3,1.4,.4,1) forwards; }
+.gauge .needle path { fill: var(--accent); filter: drop-shadow(0 0 12px rgba(255,59,20,.7)); }
+.gauge .hub { fill: var(--bg); stroke: var(--accent); stroke-width: 4; }
+.gauge-read { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; }
+.gauge-read b { display: block; font-family: var(--font-cond); font-weight: 800; font-size: 104px; line-height: .9; font-variant-numeric: tabular-nums; }
+.gauge-read span { font-family: var(--font-mono); font-size: 18px; letter-spacing: .22em; color: var(--fg-2); text-transform: uppercase; }
+@keyframes ck-sweep { to { transform: rotate(var(--deg, 100deg)); } }
+
+
+/* === CLOSING: same badge and type as the cover === */
+.closing .logo b { border-radius: 50%; width: 64px; height: 64px; font-size: 26px; }
+.closing .logo span { font-family: var(--font-cond); font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+.close-q { font-family: var(--font-cond); font-weight: 800; font-size: 56px; text-transform: uppercase; color: var(--accent); text-shadow: 0 0 18px rgba(255,59,20,.35); }
+@media (prefers-reduced-motion: reduce) {
+  .slide:not([hidden]) > .eyebrow, .slide:not([hidden]) > .title, .slide:not([hidden]) .left > * { animation: none; }
+  .slide:not([hidden]) .gauge .needle { animation: none; transform: rotate(var(--deg, 100deg)); }
+}
 </style>
 </head>
 <body>
@@ -508,9 +581,22 @@ body.fs .fsbtn { display: none; }
 
     <!-- Cover -->
     <section class="slide cover" id="portada">
-      <div class="logo"><b>TD</b><span>TD Autos</span></div>
-      <h1 style="font-size:92px;max-width:17ch">Recomendaciones claras para elegir tu próximo auto <em>sin ser experto</em></h1>
-      <div class="who"><span><b>Juan Saracco · Mariano Giardina</b></span><span>Proyecto de tesis · 2026</span></div>
+      <div class="left">
+        <div class="brand"><b>TD</b>Autos</div>
+        <div class="kick">Proyecto de tesis · 2026</div>
+        <h1>Elegí tu próximo auto <em>sin ser experto</em></h1>
+        <div class="who"><div><span>Presenta</span><b>Juan Saracco</b></div><div><span>Demo en vivo</span><b>Mariano Giardina</b></div></div>
+      </div>
+      <div class="gauge-wrap" aria-hidden="true">
+        <svg class="gauge" viewBox="0 0 780 780" data-value="87">
+          <circle class="face" cx="390" cy="390" r="370"/>
+          <path class="zone"/>
+          <g class="ticks"></g>
+          <g class="needle"><path d="M384 390 L390 90 L396 390 Z"/></g>
+          <circle class="hub" cx="390" cy="390" r="30"/>
+        </svg>
+        <div class="gauge-read"><b class="gauge-val">0 %</b><span>Compatibilidad</span></div>
+      </div>
     </section>
 
     <!-- Index -->
@@ -897,6 +983,39 @@ body.fs .fsbtn { display: none; }
     return [...map.values()];
   });
 
+
+  /* === GAUGES: ticks, 70-100 zone, needle angle and animated readout === */
+  const NS = 'http://www.w3.org/2000/svg';
+  const gauges = [...stage.querySelectorAll('svg.gauge')].map(svg => {
+    const c = 390, a0 = -225, span = 270, value = +svg.dataset.value || 0;
+    const pt = (v, r) => { const a = (a0 + span * v / 100) * Math.PI / 180; return [c + r * Math.cos(a), c + r * Math.sin(a)]; };
+    const g = svg.querySelector('.ticks');
+    for (let v = 0; v <= 100; v += 2) {
+      const big = v % 10 === 0, [x1, y1] = pt(v, big ? 300 : 315), [x2, y2] = pt(v, 340);
+      const l = document.createElementNS(NS, 'line');
+      l.setAttribute('class', 'tk' + (big ? ' big' : ''));
+      [['x1', x1], ['y1', y1], ['x2', x2], ['y2', y2]].forEach(([k, n]) => l.setAttribute(k, n));
+      g.appendChild(l);
+      if (big) { const [tx, ty] = pt(v, 262), t = document.createElementNS(NS, 'text'); t.setAttribute('class', 'num'); t.setAttribute('x', tx); t.setAttribute('y', ty); t.textContent = v; g.appendChild(t); }
+    }
+    const [zx1, zy1] = pt(70, 352), [zx2, zy2] = pt(100, 352);
+    svg.querySelector('.zone').setAttribute('d', `M${zx1} ${zy1} A352 352 0 0 1 ${zx2} ${zy2}`);
+    svg.querySelector('.needle').style.setProperty('--deg', (-135 + span * value / 100) + 'deg');
+    return { slide: svg.closest('.slide'), value, out: svg.parentElement.querySelector('.gauge-val') };
+  });
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let shown = -1;
+  function runGauges() {
+    if (shown === cur) return; shown = cur;
+    gauges.filter(g => g.slide === slides[cur] && g.out).forEach(g => {
+      if (reduceMotion) { g.out.textContent = g.value + ' %'; return; }
+      const t0 = performance.now() + 400;
+      (function tick(t) { const k = Math.min(Math.max((t - t0) / 2000, 0), 1);
+        g.out.textContent = Math.round(g.value * (1 - Math.pow(1 - k, 3))) + ' %';
+        if (k < 1 && shown === cur) requestAnimationFrame(tick); })(t0);
+    });
+  }
+
   function render() {
     slides.forEach((s, i) => { s.hidden = i !== cur; });
     groups[cur].forEach((g, i) => g.forEach(el => el.classList.toggle('in', i < step)));
@@ -904,6 +1023,7 @@ body.fs .fsbtn { display: none; }
     document.getElementById('prog').style.width = (cur / (slides.length - 1) * 100) + '%';
     const h = '#' + slides[cur].id;
     if (location.hash !== h) history.replaceState(null, '', h);
+    runGauges();
   }
   function next() {
     if (step < groups[cur].length) step++;
