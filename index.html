@@ -423,6 +423,25 @@ body.fs .fsbtn { display: none; }
 .sitems { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; }
 .sitems span { font-size: 20px; padding: 0 16px; border-left: 1px solid var(--line); }
 .sitems span:first-child { padding-left: 0; border-left: 0; }
+
+/* Index with 14 entries */
+.toc { grid-template-rows: repeat(7, auto); }
+.toc div { font-size: 28px; padding: 15px 0; }
+
+/* Validation slide */
+.vquote { margin-top: auto; font-size: 22px; font-style: italic; color: var(--fg-2); padding-left: 20px; border-left: 3px solid var(--accent); line-height: 1.4; }
+.vquote b { font-style: normal; font-weight: 600; color: var(--fg); font-size: 17px; font-family: var(--font-mono); display: block; margin-top: 8px; }
+
+/* Recommendation slide */
+.pipe .st p { font-size: 20px; color: var(--fg-2); line-height: 1.35; }
+.pipe .st .w { display: grid; gap: 8px; }
+.pipe .st .w span { display: flex; justify-content: space-between; font-size: 21px; font-weight: 600; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.pipe .st .w span b { color: var(--accent); font-family: var(--font-mono); font-weight: 500; }
+
+/* Architecture slide */
+.srows.four { grid-template-rows: repeat(4, 1fr); }
+.eqband .k { white-space: nowrap; }
+.sic.num { font-family: var(--font-mono); color: var(--accent); font-size: 22px; font-weight: 500; }
 </style>
 </head>
 <body>
@@ -446,16 +465,19 @@ body.fs .fsbtn { display: none; }
       <div class="eyebrow">Índice</div>
       <div class="toc">
         <div><span class="n">01</span>El problema</div>
-        <div><span class="n">02</span>La solución</div>
-        <div><span class="n">03</span>Actores</div>
-        <div><span class="n">04</span>Plataformas</div>
-        <div><span class="n">05</span>Demo en vivo</div>
-        <div><span class="n">06</span>Modelo de negocio</div>
-        <div><span class="n">07</span>Costos y escalabilidad</div>
-        <div><span class="n">08</span>Proyección</div>
-        <div><span class="n">09</span>Flujo de trabajo</div>
-        <div><span class="n">10</span>CI/CD</div>
-        <div><span class="n">11</span>Seguridad</div>
+        <div><span class="n">02</span>Validación</div>
+        <div><span class="n">03</span>La solución</div>
+        <div><span class="n">04</span>Cómo recomienda</div>
+        <div><span class="n">05</span>Actores</div>
+        <div><span class="n">06</span>Plataformas</div>
+        <div><span class="n">07</span>Arquitectura</div>
+        <div><span class="n">08</span>Demo en vivo</div>
+        <div><span class="n">09</span>Modelo de negocio</div>
+        <div><span class="n">10</span>Costos y escalabilidad</div>
+        <div><span class="n">11</span>Proyección</div>
+        <div><span class="n">12</span>Flujo de trabajo</div>
+        <div><span class="n">13</span>CI/CD</div>
+        <div><span class="n">14</span>Seguridad</div>
       </div>
     </section>
 
@@ -471,8 +493,34 @@ body.fs .fsbtn { display: none; }
       <div class="fact"><b>1.887.024</b><span>usados transferidos en 2025, récord histórico (CCA)</span></div>
     </section>
 
+    <!-- Validation -->
+    <section class="slide" id="validacion">
+      <div class="eyebrow">02 · Validación</div>
+      <h2 class="title" style="max-width:none">Lo preguntamos antes de construirlo</h2>
+      <div class="cicd">
+        <div class="cblock">
+          <div class="chead"><span class="tagk red">5</span><div><h3>Compradores entrevistados</h3><p>24 a 31 años · poca o nula experiencia con autos</p></div></div>
+          <ul class="clist">
+            <li><b>5 de 5</b><span>Se frustran con los tecnicismos de los portales</span></li>
+            <li><b>4 de 5</b><span>No sabían cuánto cuesta la transferencia</span></li>
+            <li><b>4 de 5</b><span>Lo usarían desde el celular, en la visita al auto</span></li>
+            <li><b>Lo más pedido</b><span>El checklist de inspección</span></li>
+          </ul>
+        </div>
+        <div class="cblock">
+          <div class="chead"><span class="tagk">3</span><div><h3>Vendedores consultados</h3><p>2 de concesionarias · 1 revendedor de usados</p></div></div>
+          <ul class="clist">
+            <li><b>3 de 3</b><span>Probarían el servicio</span></li>
+            <li><b>Próximo paso</b><span>Piloto con 30 días gratis</span></li>
+            <li><b>Validación real</b><span>Que renueven la suscripción al día 31</span></li>
+          </ul>
+          <p class="vquote">"Me da vergüenza no saber qué mirar y que el vendedor se aproveche."<b>Entrevistada P04 · docente, 31 años</b></p>
+        </div>
+      </div>
+    </section>
+
     <section class="slide" id="solucion">
-      <div class="eyebrow">02 · La solución</div>
+      <div class="eyebrow">03 · La solución</div>
       <h2 class="title">Una respuesta para cada duda</h2>
       <div class="row features">
         <div class="feat">
@@ -490,9 +538,45 @@ body.fs .fsbtn { display: none; }
       </div>
     </section>
 
+    <!-- Recommendation -->
+    <section class="slide" id="recomendacion">
+      <div class="eyebrow">04 · Cómo recomienda</div>
+      <h2 class="title" style="max-width:none">Del diagnóstico al ranking</h2>
+      <div class="pipe" style="flex:1;min-height:0">
+        <div class="st">
+          <span class="k">01 · Pregunta</span>
+          <h3>Diagnóstico</h3>
+          <p>7 preguntas sobre su vida, no sobre mecánica.</p>
+          <div class="chips"><span class="chip">Presupuesto</span><span class="chip">Uso</span><span class="chip">Pasajeros</span><span class="chip">Km por mes</span><span class="chip">Transmisión</span><span class="chip">Prioridad</span><span class="chip">Carrocería</span></div>
+        </div>
+        <div class="st">
+          <span class="k">02 · Filtra</span>
+          <h3>Lo que no sirve, afuera</h3>
+          <p>Si no tiene las plazas o la transmisión que necesita, no entra. Nada lo compensa.</p>
+          <p>Hasta 5 % sobre el presupuesto solo si encaja perfecto, y con aviso.</p>
+        </div>
+        <div class="st hl">
+          <span class="k">03 · Puntúa</span>
+          <h3>Compatibilidad</h3>
+          <div class="w"><span>Uso y km por mes<b>35 %</b></span><span>Carrocería<b>30 %</b></span><span>Prioridad elegida<b>25 %</b></span><span>Confort<b>10 %</b></span></div>
+          <p>Consumo, seguridad, mantenimiento o reventa (ACARA y DNRPA).</p>
+        </div>
+        <div class="st">
+          <span class="k">04 · Ordena</span>
+          <h3>Hasta 10 autos</h3>
+          <p>Solo los que superan el 70 %, cada uno con sus motivos y advertencias.</p>
+          <p>Si ninguno llega, lo dice: nunca rellena la lista.</p>
+        </div>
+      </div>
+      <div class="eqband">
+        <span class="k">Neutral</span>
+        <span class="t">El orden sale solo del puntaje. <b style="font-size:26px">Pagar te hace aparecer, no subir.</b></span>
+      </div>
+    </section>
+
     <!-- Actors -->
     <section class="slide" id="actores">
-      <div class="eyebrow">03 · Actores</div>
+      <div class="eyebrow">05 · Actores</div>
       <h2 class="title" style="max-width:none">Tres actores, una misma plataforma</h2>
       <div class="circles">
         <div class="circle-item">
@@ -515,7 +599,7 @@ body.fs .fsbtn { display: none; }
 
     <!-- Platforms -->
     <section class="slide" id="plataformas">
-      <div class="eyebrow">04 · Plataformas</div>
+      <div class="eyebrow">06 · Plataformas</div>
       <h2 class="title">Dos apps, una sola API</h2>
       <div class="diagram">
         <svg viewBox="0 0 1400 540" role="img" aria-label="Web y app móvil consumen una API Laravel que usa Supabase, servicios externos y datos de mercado">
@@ -577,9 +661,29 @@ body.fs .fsbtn { display: none; }
       </div>
     </section>
 
+    <!-- Architecture -->
+    <section class="slide" id="arquitectura">
+      <div class="eyebrow">07 · Arquitectura</div>
+      <h2 class="title" style="max-width:none">MVC con capa de servicios</h2>
+      <div class="srows four">
+        <div class="srow"><span class="sic num">1</span><div class="sname"><h3>Vista</h3><span>Lo que ve el usuario</span></div><div class="sitems"><span>Web en React</span><span>App en Expo</span><span>Reglas comunes en @shared</span></div></div>
+        <div class="srow"><span class="sic num">2</span><div class="sname"><h3>Controlador</h3><span>Recibe el pedido</span></div><div class="sitems"><span>Valida la entrada</span><span>Controla permisos</span><span>Delega y responde</span></div></div>
+        <div class="srow" style="border-color:var(--accent)"><span class="sic num">3</span><div class="sname"><h3>Servicios</h3><span>Las reglas del negocio</span></div><div class="sitems"><span>Matching</span><span>Calculadora de costos</span><span>Reventa</span><span>Suscripciones</span><span>Integraciones</span></div></div>
+        <div class="srow"><span class="sic num">4</span><div class="sname"><h3>Modelo</h3><span>Los datos</span></div><div class="sitems"><span>Eloquent</span><span>PostgreSQL en Supabase</span></div></div>
+      </div>
+      <div class="eqband">
+        <span class="k">Por qué</span>
+        <span class="t"><b style="font-size:26px">Independencia</b></span>
+        <span class="o">·</span>
+        <span class="t"><b style="font-size:26px">Escalabilidad</b></span>
+        <span class="o">·</span>
+        <span class="t"><b style="font-size:26px">Seguridad</b></span>
+      </div>
+    </section>
+
     <!-- Demo -->
     <section class="slide" id="demo">
-      <div class="eyebrow">05 · Demo en vivo</div>
+      <div class="eyebrow">08 · Demo en vivo</div>
       <h2 class="title">El recorrido completo</h2>
       <div class="dcards">
         <div class="dcard">
@@ -599,7 +703,7 @@ body.fs .fsbtn { display: none; }
 
     <!-- Business -->
     <section class="slide" id="negocio">
-      <div class="eyebrow">06 · Modelo de negocio</div>
+      <div class="eyebrow">09 · Modelo de negocio</div>
       <h2 class="title">¿Cómo gana dinero TD Autos?</h2>
       <div class="row" style="gap:50px">
         <div class="pillar"><span class="k">Comprador</span><span class="v">Gratis</span></div>
@@ -615,7 +719,7 @@ body.fs .fsbtn { display: none; }
       </div>
     </section>
     <section class="slide" id="costos">
-      <div class="eyebrow">07 · Costos y escalabilidad</div>
+      <div class="eyebrow">10 · Costos y escalabilidad</div>
       <h2 class="title" style="max-width:none">¿Cuánto cuesta mantenerla?</h2>
       <div class="ctiers">
         <div class="ctier zero"><span class="u"><b>100</b> usuarios / mes</span><span class="p">USD 0</span><span class="w">Todo en planes gratuitos</span></div><span class="carrow">→</span>
@@ -637,12 +741,12 @@ body.fs .fsbtn { display: none; }
 
     <!-- Projection -->
     <section class="slide" id="proyeccion">
-      <div class="eyebrow">08 · Proyección</div>
+      <div class="eyebrow">11 · Proyección</div>
       <h2 class="title" style="max-width:none">El camino a la rentabilidad</h2>
       <div class="stairs">
         <div class="stair " style="--h:14%"><div class="lbl"><span class="when">2026</span><h3>Tesis y MVP</h3><span class="goal">Web y app funcionando</span></div><div class="bar"></div></div>
-        <div class="stair be" style="--h:30%"><div class="lbl"><span class="when">1.er sem. 2027</span><h3>Piloto y equilibrio</h3><span class="goal">10 concesionarias</span><span class="goal">USD 600 / mes</span></div><div class="bar"></div></div>
-        <div class="stair " style="--h:48%"><div class="lbl"><span class="when">2.º sem. 2027</span><h3>Crecimiento</h3><span class="goal">25 concesionarias</span><span class="goal">USD 1.500 / mes</span></div><div class="bar"></div></div>
+        <div class="stair " style="--h:30%"><div class="lbl"><span class="when">1.er sem. 2027</span><h3>Piloto regional</h3><span class="goal">10 concesionarias ancla</span><span class="goal">30 días gratis</span></div><div class="bar"></div></div>
+        <div class="stair be" style="--h:48%"><div class="lbl"><span class="when">2.º sem. 2027</span><h3>Punto de equilibrio</h3><span class="goal">25 concesionarias</span><span class="goal">USD 1.500 / mes</span></div><div class="bar"></div></div>
         <div class="stair " style="--h:68%"><div class="lbl"><span class="when">2028</span><h3>Ecosistema</h3><span class="goal">Seguros y gestorías</span></div><div class="bar"></div></div>
         <div class="stair end" style="--h:90%"><div class="lbl"><span class="when">2029</span><h3>Rentabilidad estable</h3><span class="goal">Ganancia sostenida</span></div><div class="bar"></div></div>
       </div>
@@ -650,13 +754,15 @@ body.fs .fsbtn { display: none; }
         <span class="k">Precio</span>
         <span class="t"><b>USD 60</b> por concesionaria al mes</span>
         <span class="o">·</span>
-        <span class="t res"><b>3</b> concesionarias ya pagan la infraestructura</span>
+        <span class="t res"><b>3</b> pagan la infraestructura</span>
+        <span class="o">·</span>
+        <span class="t res"><b>25</b> cubren todos los costos fijos</span>
       </div>
     </section>
 
-    <!-- Architecture / CI-CD -->
+    <!-- Workflow -->
     <section class="slide" id="metodologia">
-      <div class="eyebrow">09 · Flujo de trabajo</div>
+      <div class="eyebrow">12 · Flujo de trabajo</div>
       <h2 class="title" style="max-width:none">Ágil con Kanban en Trello</h2>
       <div class="kgrid">
         <div class="kside">
@@ -673,12 +779,12 @@ body.fs .fsbtn { display: none; }
       </div>
     </section>
 
-    <section class="slide" id="arquitectura">
-      <div class="eyebrow">10 · CI/CD</div>
+    <section class="slide" id="cicd">
+      <div class="eyebrow">13 · CI/CD</div>
       <h2 class="title" style="max-width:none">Del ticket a producción, automático</h2>
       <div class="cicd">
         <div class="cblock">
-          <div class="chead"><span class="tagk">CI</span><div><h3>Integración continua</h3><p>En cada push y pull request · GitHub Actions</p></div></div>
+          <div class="chead"><span class="tagk">CI</span><div><h3>Integración continua</h3><p>En cada push y pull request · más de 2.700 tests</p></div></div>
           <ul class="clist">
             <li><b>Backend</b><span>Formato con Pint y tests con cobertura</span></li>
             <li><b>Web</b><span>Lint, tests con cobertura y build</span></li>
@@ -701,7 +807,7 @@ body.fs .fsbtn { display: none; }
 
     <!-- Security -->
     <section class="slide" id="seguridad">
-      <div class="eyebrow">11 · Seguridad</div>
+      <div class="eyebrow">14 · Seguridad</div>
       <h2 class="title">Seguridad en cada capa</h2>
       <div class="srows">
         <div class="srow"><span class="sic"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></span><div class="sname"><h3>Identidad</h3><span>Quién sos</span></div><div class="sitems"><span>Sanctum con cookie y CSRF en la web</span><span>Token Bearer en la app</span><span>Ingreso con Google OAuth</span></div></div>
@@ -711,8 +817,6 @@ body.fs .fsbtn { display: none; }
         <div class="srow"><span class="sic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><div class="sname"><h3>Operación</h3><span>Cómo se publica</span></div><div class="sitems"><span>HTTPS</span><span>Secretos fuera del repo</span><span>Tests aislados</span><span>Análisis estático con SonarQube</span></div></div>
       </div>
     </section>
-
-    <!-- Costs -->
 
     <!-- Close -->
     <section class="slide closing" id="cierre">
